@@ -879,11 +879,11 @@ section {
 }
 
 /* Проекты */
-.projects {
+.project {
     background: var(--bg-secondary);
 }
 
-.projects-grid {
+.project-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
     gap: 2rem;
@@ -988,15 +988,15 @@ section {
 }
 
 /* Секции проектов */
-.projects-main {
+.project-main {
     background: var(--bg-secondary);
 }
 
-.learning-projects {
+.learning-project {
     background: var(--bg-primary);
 }
 
-.current-projects {
+.current-project {
     background: var(--bg-primary);
 }
 
@@ -1553,7 +1553,7 @@ section {
         gap: 1rem;
     }
 
-    .projects-grid {
+    .project-grid {
         grid-template-columns: 1fr;
     }
 

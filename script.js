@@ -263,17 +263,17 @@ function animateProjects() {
 }
 
 // Запуск анимации проектов
-const projectsSection = document.querySelector('.projects');
-if (projectsSection) {
-    const projectsObserver = new IntersectionObserver((entries) => {
+const projectSection = document.querySelector('.project-main');
+if (projectSection) {
+    const projectObserver = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
             if (entry.isIntersecting) {
                 animateProjects();
-                projectsObserver.unobserve(entry.target);
+                projectObserver.unobserve(entry.target);
             }
         });
     }, { threshold: 0.3 });
-    projectsObserver.observe(projectsSection);
+    projectObserver.observe(projectSection);
 }
 
 // Анимация для кота
