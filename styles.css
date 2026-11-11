@@ -1193,6 +1193,7 @@ section {
 
 .cat-photo {
     width: 100%;
+    height: auto;
     border-radius: 12px;
     border: 3px solid var(--primary-color);
     box-shadow: 0 10px 25px var(--shadow-color);
@@ -1861,32 +1862,3 @@ html {
     margin-bottom: 1.5rem;
     line-height: 1.6;
 }
-
-/* Специальные стили для фотки кота с ноутбуком */
-.gallery-item img[src="images/IMG_3325.jpeg"] {
-    width: 45%;
-    height: auto;
-    object-fit: cover;
-    object-position: left center;
-    border-radius: 8px;
-} 
-
-/* Sizing guards for social link cards to prevent horizontal overflow */
-.link-card, .link-card.full { width: 100%; min-width: 0; overflow: hidden; }
-
-@media (max-width: 480px) {
-	/* Force single column and safe sizing for very small screens */
-	.link-row { grid-template-columns: 1fr; }
-	/* Tighter social cards on mobile: cut long URLs and pin arrow */
-	.link-sub { max-width: 65%; font-size: .85rem; }
-	.link-go { flex: 0 0 auto; }
-} 
-
-/* Remove persistent tap highlight and focus glow on mobile for cards/links */
-a, .btn, .link-card { -webkit-tap-highlight-color: transparent; }
-.link-card:focus, .link-card:focus-visible, .link-card:active,
-.btn:focus, .btn:focus-visible, .btn:active,
-.link-go:focus, .link-go:focus-visible, .link-go:active {
-	outline: 0;
-	box-shadow: none;
-} 
