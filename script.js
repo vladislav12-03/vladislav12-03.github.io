@@ -2,7 +2,7 @@
 const SITE_DATA = {
 	nickname: 'Vladislav12.03',
 	siteName: '.VYteam.eu.org',
-	copyrightText: '\u00a9 2026 VYteam — by Vladislav'
+	copyrightText: `\u00a9 ${new Date().getFullYear()} VYteam — by Vladislav`
 };
 
 function applyCommonSiteData() {
@@ -147,23 +147,6 @@ if (aboutSection) {
     aboutObserver.observe(aboutSection);
 }
 
-// Анимация терминала
-function animateTerminal() {
-    const terminal = document.querySelector('.terminal-window');
-    if (terminal) {
-        terminal.style.opacity = '0';
-        terminal.style.transform = 'scale(0.9)';
-        
-        setTimeout(() => {
-            terminal.style.transition = 'all 0.8s ease-out';
-            terminal.style.opacity = '1';
-            terminal.style.transform = 'scale(1)';
-        }, 500);
-    }
-}
-
-// Запуск анимации терминала
-setTimeout(animateTerminal, 1000);
 
 // Эффект параллакса для фона
 // Отключаем попытку искать псевдо-элемент ::before (его нельзя выбрать через querySelector)
@@ -176,45 +159,7 @@ setTimeout(animateTerminal, 1000);
 //     }
 // });
 
-// Анимация для тегов
-function animateTags() {
-    const tags = document.querySelectorAll('.tag');
-    tags.forEach((tag, index) => {
-        setTimeout(() => {
-            tag.style.opacity = '0';
-            tag.style.transform = 'translateY(20px)';
-            tag.style.transition = 'all 0.5s ease-out';
-            
-            setTimeout(() => {
-                tag.style.opacity = '1';
-                tag.style.transform = 'translateY(0)';
-            }, 100);
-        }, index * 200);
-    });
-}
 
-// Запуск анимации тегов
-setTimeout(animateTags, 1500);
-
-// Анимация для кнопок
-function animateButtons() {
-    const buttons = document.querySelectorAll('.btn');
-    buttons.forEach((button, index) => {
-        setTimeout(() => {
-            button.style.opacity = '0';
-            button.style.transform = 'translateY(20px)';
-            button.style.transition = 'all 0.5s ease-out';
-            
-            setTimeout(() => {
-                button.style.opacity = '1';
-                button.style.transform = 'translateY(0)';
-            }, 100);
-        }, index * 300);
-    });
-}
-
-// Запуск анимации кнопок
-setTimeout(animateButtons, 2000);
 
 // Анимация для иконок техники
 function animateTechIcons() {
@@ -442,7 +387,8 @@ const footerObserver = new IntersectionObserver((entries) => {
     });
 }, { threshold: 0.1 });
 
-footerObserver.observe(document.querySelector('.footer'));
+const footerEl = document.querySelector('.footer');
+if (footerEl) footerObserver.observe(footerEl);
 
 // Эффект параллакса для навигации
 window.addEventListener('scroll', () => {
@@ -489,25 +435,27 @@ document.querySelectorAll('.tech-item, .project-item, .lifestyle-item').forEach(
     });
 });
 
-// Анимация для тегов в секции "Обо мне"
-function animateAboutTags() {
-    const tags = document.querySelectorAll('.hero-tags .tag');
-    tags.forEach((tag, index) => {
-        setTimeout(() => {
-            tag.style.opacity = '0';
-            tag.style.transform = 'scale(0.8)';
-            tag.style.transition = 'all 0.5s ease-out';
-            
-            setTimeout(() => {
-                tag.style.opacity = '1';
-                tag.style.transform = 'scale(1)';
-            }, 100);
-        }, index * 150);
-    });
-}
 
-// Запуск анимации тегов
-setTimeout(animateAboutTags, 1800);
+// Поэтапное появление тегов и кнопок: один раз при загрузке, без повторного скрытия
+function staggerIn(selector, { step = 150, from = 'translateY(20px)', duration = 0.5 } = {}) {
+	document.querySelectorAll(selector).forEach((el, i) => {
+		el.style.opacity = '0';
+		el.style.transform = from;
+		el.style.transition = `opacity ${duration}s ease-out, transform ${duration}s ease-out`;
+		setTimeout(() => {
+			el.style.opacity = '1';
+			el.style.transform = 'none';
+		}, 200 + i * step);
+		// после окончания анимации возвращаем управление CSS (иначе :hover-эффекты не работают)
+		setTimeout(() => {
+			el.style.opacity = '';
+			el.style.transform = '';
+			el.style.transition = '';
+		}, 200 + i * step + duration * 1000 + 50);
+	});
+}
+staggerIn('.hero-tags .tag', { step: 150, from: 'scale(0.8)' });
+staggerIn('.btn', { step: 300 });
 
 // Эффект свечения для основного цвета
 document.querySelectorAll('.btn-primary').forEach(btn => {
@@ -520,18 +468,6 @@ document.querySelectorAll('.btn-primary').forEach(btn => {
     });
 });
 
-// Анимация для статистики при hover
-document.querySelectorAll('.stat-item').forEach(stat => {
-    stat.addEventListener('mouseenter', function() {
-        this.style.transform = 'translateY(-10px) scale(1.05)';
-        this.style.boxShadow = '0 20px 40px var(--shadow-color)';
-    });
-    
-    stat.addEventListener('mouseleave', function() {
-        this.style.transform = 'translateY(-5px) scale(1)';
-        this.style.boxShadow = '0 10px 25px var(--shadow-color)';
-    });
-});
 
 // Плавная анимация для всех элементов
 document.addEventListener('DOMContentLoaded', () => {

@@ -1,1 +1,44 @@
+# --- macOS ---
 .DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+
+# --- Windows / Linux ---
+Thumbs.db
+desktop.ini
+*~
+.directory
+
+# --- Редакторы и IDE ---
+.vscode/
+.idea/
+.cursor/
+*.swp
+*.swo
+
+# --- Зависимости и сборка (если появятся npm, Jekyll и т.п.) ---
+node_modules/
+dist/
+.cache/
+_site/
+.jekyll-cache/
+
+# --- Секреты и локальные настройки ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# --- Логи и временные файлы ---
+*.log
+npm-debug.log*
+*.tmp
+*.bak
+
+# --- Архивы (чтобы случайно не закоммитить zip с сайтом) ---
+*.zip
+
